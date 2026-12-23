@@ -1,4 +1,4 @@
-# BuildHub demo
+# BuildHub test site
 
-Static demo page of BuildHub with the ProfSide systems. Data stays in the browser; payments are simulated.
+Static page + Supabase (`bh` schema, `bh-signup` function). Sign-up, chat, consultations and ads are shared between users; payments are simulated.
 Separate from the Art House site on `main`.
