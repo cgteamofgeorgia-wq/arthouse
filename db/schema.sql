@@ -74,7 +74,7 @@ begin
  if me is null then raise exception 'e_login'; end if;
  if a='init' then
   insert into bh.users(id,name,type,tax,email,data) select me,bh.txt(p->>'name',80,true),bh.pick(p->>'type','person','org'),bh.txt(p->>'tax',30,p->>'type'='org'),(select email from auth.users where id=me),jsonb_build_object('phone',bh.txt(p->>'phone',30),'vis','none','spec',case when coalesce(p->>'spec','')='' then '' else bh.pick(p->>'spec','lumber','concrete','tile','steel','paint','electric','plumb','roof') end) on conflict(id) do nothing;
-  update bh.cfg set rev=rev+1; return '{}';
+  update bh.cfg set rev=rev+1 where id=1; return '{}';
  end if;
  select * into u from bh.users where id=me; if not found then raise exception 'e_init'; end if; if u.disabled then raise exception 'e_dis'; end if;
  perform bh.tick();
@@ -169,7 +169,7 @@ begin
   update bh.items set data=data||'{"st":"cancelled"}' where kind='ao' and me in(owner,other) and data->>'st' in('hold','paid','live'); perform bh.tick();
   delete from bh.items where kind in('l','c','m','k','cm','fav','lk','bl','w','r') and me in(owner,coalesce(other,owner)); delete from bh.visits where me in(profile,visitor); delete from bh.users where id=me; delete from auth.users where id=me;
  else raise exception 'e_none'; end if;
- perform bh.tick(); update bh.cfg set rev=rev+1; return jsonb_build_object('id',nid);
+ perform bh.tick(); update bh.cfg set rev=rev+1 where id=1; return jsonb_build_object('id',nid);
 end$$;
 
 revoke all on function public.bh_rev(), public.bh_state(), public.bh_act(text,jsonb) from public, anon, authenticated;
